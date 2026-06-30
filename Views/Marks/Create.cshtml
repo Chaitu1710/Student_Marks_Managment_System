@@ -1,0 +1,54 @@
+@model STUDENT_MARKS_MANAGMENT_SYSTEM.Models.Marks
+
+@{
+    ViewData["Title"] = "Create Marks";
+}
+
+<h1>Add Marks</h1>
+
+<form asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+
+    <div class="form-group">
+        <label asp-for="StudentId"></label>
+        <select asp-for="StudentId" class="form-control" asp-items="ViewBag.StudentId">
+            <option value="">-- Select Student --</option>
+        </select>
+        <span asp-validation-for="StudentId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Subject"></label>
+        <input asp-for="Subject" class="form-control" />
+        <span asp-validation-for="Subject" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="MidSem"></label>
+        <input asp-for="MidSem" class="form-control" />
+        <span asp-validation-for="MidSem" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="FinalExam"></label>
+        <input asp-for="FinalExam" class="form-control" />
+        <span asp-validation-for="FinalExam" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Assignment"></label>
+        <input asp-for="Assignment" class="form-control" />
+        <span asp-validation-for="Assignment" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Practical"></label>
+        <input asp-for="Practical" class="form-control" />
+        <span asp-validation-for="Practical" class="text-danger"></span>
+    </div>
+
+    <br />
+
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+</form>

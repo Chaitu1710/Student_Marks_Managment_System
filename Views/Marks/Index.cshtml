@@ -1,0 +1,119 @@
+@model IEnumerable<STUDENT_MARKS_MANAGMENT_SYSTEM.Models.Marks>
+
+@{
+    ViewData["Title"] = "Marks";
+}
+
+<h1>Marks List</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">
+        Add Marks
+    </a>
+</p>
+
+
+<table class="table">
+
+    <thead>
+        <tr>
+
+            <th>
+                Student
+            </th>
+
+            <th>
+                Mid Sem
+            </th>
+
+            <th>
+                Final Exam
+            </th>
+
+            <th>
+                Assignment
+            </th>
+
+            <th>
+                Practical
+            </th>
+
+            <th>
+                Average
+            </th>
+
+            <th>
+                Result
+            </th>
+
+            <th>
+                Action
+            </th>
+
+        </tr>
+    </thead>
+
+
+<tbody>
+
+@foreach (var item in Model)
+{
+    <tr>
+
+        <td>
+            @item.Student?.Name
+        </td>
+
+
+        <td>
+            @item.MidSem
+        </td>
+
+
+        <td>
+            @item.FinalExam
+        </td>
+
+
+        <td>
+            @item.Assignment
+        </td>
+
+
+        <td>
+            @item.Practical
+        </td>
+
+
+        <td>
+            @item.AverageMarks()
+        </td>
+
+
+        <td>
+            @item.Result()
+        </td>
+
+
+        <td>
+
+            <a asp-action="Edit"
+               asp-route-id="@item.MarkId">
+               Edit
+            </a>
+
+            |
+
+            <a asp-action="Delete"
+               asp-route-id="@item.MarkId">
+               Delete
+            </a>
+
+        </td>
+
+    </tr>
+}
+
+</tbody>
+
+</table>

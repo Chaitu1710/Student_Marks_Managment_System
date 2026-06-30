@@ -1,0 +1,125 @@
+@model STUDENT_MARKS_MANAGMENT_SYSTEM.Models.Student
+
+
+<h1>Student Profile</h1>
+
+
+<hr />
+
+
+<h3>
+    Student Information
+</h3>
+
+
+<p>
+    <b>Name:</b>
+    @Model.Name
+</p>
+
+
+<p>
+    <b>Roll No:</b>
+    @Model.RollNo
+</p>
+
+
+<p>
+    <b>Email:</b>
+    @Model.Email
+</p>
+
+
+<p>
+    <b>Department:</b>
+    @Model.Department
+</p>
+
+
+<p>
+    <b>Semester:</b>
+    @Model.Semester
+</p>
+
+
+
+<hr />
+
+
+
+<h3>
+    Marks
+</h3>
+
+
+<table class="table table-bordered">
+
+    <thead>
+
+        <tr>
+
+            <th>
+                Subject
+            </th>
+
+
+            <th>
+                Average
+            </th>
+
+
+            <th>
+                Result
+            </th>
+
+
+        </tr>
+
+    </thead>
+
+
+    <tbody>
+
+
+        @foreach (var mark in Model.Marks)
+        {
+
+            <tr>
+
+                <td>
+                    @mark.Subject
+                </td>
+
+
+                <td>
+                    @mark.AverageMarks()
+                </td>
+
+
+                <td>
+
+                    @if (mark.Result() == "PASS")
+                    {
+                        <span class="badge bg-success">
+                            PASS
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">
+                            FAIL
+                        </span>
+                    }
+
+                </td>
+
+
+            </tr>
+
+        }
+
+
+    </tbody>
+
+
+</table>
